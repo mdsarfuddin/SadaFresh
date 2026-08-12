@@ -1,0 +1,23 @@
+import api from './axios';
+
+export const getDashboard       = ()         => api.get('/admin/dashboard');
+export const getAdminProducts   = ()         => api.get('/admin/products');
+export const createProduct      = (data)     => api.post('/admin/products', data);
+export const updateProduct      = (id, data) => api.put(`/admin/products/${id}`, data);
+export const setDailyPrice      = (id, price)=> api.patch(`/admin/products/${id}/price`, { price });
+export const getAdminCategories = ()         => api.get('/admin/categories');
+export const createCategory     = (data)     => api.post('/admin/categories', data);
+export const getAdminOrders     = (status)   => api.get('/admin/orders', { params: status ? { status } : {} });
+export const updateOrderStatus  = (id, status)=> api.patch(`/admin/orders/${id}/status`, { status });
+export const getAllPayments      = ()         => api.get('/admin/payments');
+export const getPendingPayments  = ()         => api.get('/admin/payments/pending');
+export const verifyPayment       = (id)       => api.post(`/admin/payments/${id}/verify`);
+export const rejectPayment       = (id)       => api.post(`/admin/payments/${id}/reject`);
+export const getCustomers        = ()         => api.get('/admin/customers');
+export const toggleCustomer      = (id)       => api.patch(`/admin/customers/${id}/status`);
+export const getAllFeedback       = ()         => api.get('/admin/feedback');
+export const replyFeedback        = (id, reply)=> api.post(`/admin/feedback/${id}/reply`, { reply });
+export const getAllTickets        = ()         => api.get('/admin/tickets');
+export const updateTicket        = (id, data) => api.patch(`/admin/tickets/${id}`, data);
+export const getDeliveries       = ()         => api.get('/admin/deliveries');
+export const assignDelivery      = (data)     => api.post('/admin/deliveries', data);
